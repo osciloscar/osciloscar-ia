@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Osciloscar IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+font-family: Arial;
+background:#111;
+color:#fff;
+text-align:center;
+padding:20px;
+}
+textarea{
+width:90%;
+height:120px;
+font-size:16px;
+}
+button{
+padding:15px;
+font-size:18px;
+background:#00ff88;
+border:none;
+margin-top:10px;
+}
+.result{
+margin-top:20px;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Osciloscar IA</h1>
+
+<p>Descreva o sinal do sensor:</p>
+
+<textarea id="entrada"></textarea>
+<br>
+
+<button onclick="analisar()">Analisar</button>
+
+<div class="result" id="resultado"></div>
+
+<script>
+function analisar(){
+
+let texto = document.getElementById("entrada").value.toLowerCase();
+let resposta = "";
+
+if(texto.includes("quadrada")){
+resposta="Sensor digital funcionando.";
+}
+
+else if(texto.includes("sem sinal")){
+resposta="Possível sensor defeituoso ou fio rompido.";
+}
+
+else if(texto.includes("ruido")){
+resposta="Possível interferência elétrica.";
+}
+
+else{
+resposta="Sinal desconhecido. Verifique alimentação e aterramento.";
+}
+
+document.getElementById("resultado").innerHTML=resposta;
+
+}
+</script>
+
+</body>
+</html>
